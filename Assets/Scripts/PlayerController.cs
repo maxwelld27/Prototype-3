@@ -4,8 +4,11 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    
+    // If the player is on the ground then they can jump 
     public bool isOnGround = true;
     public float jumpForce;
+    // declare a variable to control gravity in the scene
     public float gravityModifier;
     private Rigidbody playerRb;
     // Start is called before the first frame update
@@ -19,7 +22,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Make the player jump if I press the spacebar
+        // Check if the player presses the spacebar to make them jump and check if they are on the ground
         if (Input.GetKeyDown(KeyCode.Space) && isOnGround)
         {
             // Add force to make the player jump up
