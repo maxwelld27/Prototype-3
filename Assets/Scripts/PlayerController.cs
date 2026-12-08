@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public bool gameOver;
     
     // If the player is on the ground then they can jump 
     public bool isOnGround = true;
@@ -33,6 +34,16 @@ public class PlayerController : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        isOnGround = true;
+        // If the player collides with the ground then make isOnGround true.
+        if ( collision.gameObject.CompareTag("Ground"))
+        {
+            isOnGround = true;
+        }
+        //If the player collides with an obstacle then make game over true and display gameover in the console.
+        else if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            gameOver = true;
+            Debug.Log("Game Over!");
+        }
     }
 }
