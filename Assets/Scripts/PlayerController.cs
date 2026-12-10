@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public AudioClip jumpSound;
+    public AudioClip crashSound;
+    public ParticleSystem dirtParticle;
+    public ParticleSystem explosionParticle;
     private Animator playerAnim;
     public bool gameOver = false;
     
@@ -33,6 +37,7 @@ public class PlayerController : MonoBehaviour
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isOnGround = false;
             playerAnim.SetTrigger("Jump_trig");
+            dirtParticle.Stop();
         }
         
     }
@@ -42,6 +47,8 @@ public class PlayerController : MonoBehaviour
         if ( collision.gameObject.CompareTag("Ground"))
         {
             isOnGround = true;
+            // Make this particle effect play if the player is on the ground
+            dirtParticle.Play();
         }
         //If the player collides with an obstacle then make game over true and display gameover in the console.
         else if (collision.gameObject.CompareTag("Obstacle"))
@@ -51,6 +58,10 @@ public class PlayerController : MonoBehaviour
             // if the player collides with an obstacle play the death animation
             playerAnim.SetBool("Death_b", true);
             playerAnim.SetInteger("DeathType_int", 1);
+            // Play the explosion Particle when the player collides with an obstacle
+            explosionParticle.Play();
+            // Stop playing this particle when the player collides with a obstacle.
+            dirtParticle.Stop();
 
         }
     }
