@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    private AudioSource playerAudio;
     public AudioClip jumpSound;
     public AudioClip crashSound;
     public ParticleSystem dirtParticle;
@@ -24,6 +25,7 @@ public class PlayerController : MonoBehaviour
         playerRb = GetComponent<Rigidbody>();
         Physics.gravity *= gravityModifier;
         playerAnim = GetComponent<Animator>();
+        playerAudio = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -36,8 +38,11 @@ public class PlayerController : MonoBehaviour
             // Add force to make the player jump up
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isOnGround = false;
+            // Trigger the jump animation when the player jumps
             playerAnim.SetTrigger("Jump_trig");
             dirtParticle.Stop();
+            // Play the jumpSound once when the player jumps
+            playerAudio.PlayOneShot(jumpSound, 1.0f);
         }
         
     }
@@ -62,6 +67,8 @@ public class PlayerController : MonoBehaviour
             explosionParticle.Play();
             // Stop playing this particle when the player collides with a obstacle.
             dirtParticle.Stop();
+            // Play the crash sound once when the player collides with the obstacle
+             playerAudio.PlayOneShot(crashSound, 1.0f);
 
         }
     }
