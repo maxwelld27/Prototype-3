@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerControllerX : MonoBehaviour
 {
-    
+    private float isLowEnough;
     public bool gameOver;
 
     public float floatForce;
@@ -61,6 +61,10 @@ public class PlayerControllerX : MonoBehaviour
             playerAudio.PlayOneShot(moneySound, 1.0f);
             Destroy(other.gameObject);
 
+        }
+        if (transform.position.y > isLowEnough)
+        {
+            
         }
 
     }
