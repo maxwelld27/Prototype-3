@@ -17,6 +17,8 @@ public class PlayerControllerX : MonoBehaviour
     private AudioSource playerAudio;
     public AudioClip moneySound;
     public AudioClip explodeSound;
+     public AudioClip groundSound;
+      public AudioClip ceilingSound;
 
 
     // Start is called before the first frame update
@@ -40,6 +42,20 @@ public class PlayerControllerX : MonoBehaviour
         {
             playerRb.AddForce(Vector3.up * floatForce, ForceMode.Impulse);
         }
+
+        if(transform.position.y < 0.5f)
+        {
+            // Set the X position less than -1 so the player doesn't go off the sides of the platforms
+            transform.position = new Vector3(transform.position.x, -0.5f, transform.position.z);
+            playerRb.AddForce(Vector3.up * 3, ForceMode.Impulse);
+            
+        }
+        if (transform.position.y > 15f)
+        {
+            // Make the player's X position fixed but on the Z axis
+            transform.position = new Vector3(transform.position.x, 15f, transform.position.z);
+            playerRb.AddForce(Vector3.down * 5, ForceMode.Impulse);
+        }
     }
 
     private void OnCollisionEnter(Collision other)
@@ -62,10 +78,26 @@ public class PlayerControllerX : MonoBehaviour
             Destroy(other.gameObject);
 
         }
-        if (transform.position.y > isLowEnough)
+
+        else if (other.gameObject.CompareTag("Ground"))
         {
-            
+           
+            playerAudio.PlayOneShot(groundSound, 1.0f);
+          
+
         }
+        else if (other.gameObject.CompareTag("Ceiling"))
+        {
+           
+            playerAudio.PlayOneShot(ceilingSound, 1.0f);
+          
+
+        }
+         
+        
+        
+            
+        
 
     }
 
